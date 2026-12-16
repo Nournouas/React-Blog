@@ -106,6 +106,7 @@ const authorDetails = async (req, res) => {
     if ( auth === true) {
       const authorId = parseInt(req.params.authorId);
       const authorDetails = await findAuthorById(authorId);
+      if (authorDetails == null) return res.status(404).send(JSON.stringify({status: "Cant Find Author"}))
       return res.send(JSON.stringify(authorDetails));
     }else{
       return res.send(JSON.stringify("LOGIN"))

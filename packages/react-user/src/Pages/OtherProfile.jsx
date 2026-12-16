@@ -42,6 +42,16 @@ if (loading != true && error === undefined){
       </div>
     </div>
   )
+}else if (loading != true && error){
+  return(
+    <div className="flex h-full flex-col items-center ">
+      <Navbar/>
+      <br />
+      <br />
+      <h1 className="text-white">{error === undefined ? "Loading..." : "Cant Find User"}</h1>
+    </div>
+  )
+
 }else{
     return(
     <div className="flex h-full flex-col items-center ">

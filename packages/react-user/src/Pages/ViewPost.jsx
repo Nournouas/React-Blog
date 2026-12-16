@@ -42,6 +42,7 @@ export default function ViewPost() {
 if (loading != true && error === undefined){
   const rawDate = new Date(post.pubTime);
   const date = getFormattedDate(rawDate);
+  
   return (
     <div className="flex h-full flex-col items-center ">
       <Navbar/>
@@ -61,13 +62,22 @@ if (loading != true && error === undefined){
       </div>
     </div>
   )
+}else if (loading != true && error){
+    return(
+    <div className="flex h-full flex-col items-center ">
+      <Navbar/>
+      <br />
+      <br />
+      <h1 className='text-white'>{error === undefined ? "Loading..." : "Cant Find Post"}</h1>
+    </div>
+  )
 }else{
   return(
     <div className="flex h-full flex-col items-center ">
       <Navbar/>
       <br />
       <br />
-      <h1>{error === undefined ? "Loading..." : "failed to load"}</h1>
+      <h1 className='text-white'>{error === undefined ? "Loading..." : "Failed to load"}</h1>
     </div>
   )
 }

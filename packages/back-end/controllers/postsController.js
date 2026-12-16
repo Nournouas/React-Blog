@@ -87,11 +87,10 @@ const getSinglePost = async (req, res) => {
   try{
     const token = req.headers["authorization"]
     const auth = authenticateTokenExt(token);
-
     if (auth != true) return res.send(JSON.stringify("LOGIN"));
-
     const postId = parseInt(req.params.postId);
     const post = await findSinglePost(postId);
+    if (post == null) return res.status(404).send(JSON.stringify({status: "Cant Find Post"}))
     return res.send(JSON.stringify(post));
 
   }catch(err){
