@@ -1,5 +1,6 @@
 require("dotenv").config();
-const { findAuthorById,
+const { checkAdmin,
+        findAuthorById,
         createUser,
         findUserByEmail } = require("../utilities/queries");
 const bcrypt = require("bcrypt");
@@ -37,6 +38,30 @@ const login = async ( req, res ) => {
     if (!isPasswordValid) {
       return res.status(400).json({ errors: [{msg: "Invalid email or password"}] })
     }
+    token = jwt.sign({id: existingUser.id, email: existingUser.email, name: existingUser.name, tarot: existingUser.tarot}, process.env.JWT_ACCESS_TOKEN, {expiresIn: "3h"});
+    res.cookie('jwt', token, {httpOnly : true, secure: true});
+    return res.send(JSON.stringify(token));
+  
+  }catch(err) {
+    console.error(err);
+    return res.status(500).send(err);
+  };
+};
+
+const loginAdmin = async ( req, res ) => {
+  res.cookie('jwt', '', {maxAge: 1});
+  const { email, password } = req.body;
+  try{
+    const existingUser = await findUserByEmail(email);
+    if (!existingUser){
+      return res.status(400).json({ errors: [{msg: "User Not Found"}] })
+    }
+    const isPasswordValid = await bcrypt.compare(password, existingUser.password);
+    if (!isPasswordValid) {
+      return res.status(400).json({ errors: [{msg: "Invalid email or password"}] })
+    }
+    
+    if (existingUser.admin != true) return res.status(400).json({ errors: [{msg: "Not Authorised To login"}] });
     token = jwt.sign({id: existingUser.id, email: existingUser.email, name: existingUser.name, tarot: existingUser.tarot}, process.env.JWT_ACCESS_TOKEN, {expiresIn: "3h"});
     res.cookie('jwt', token, {httpOnly : true, secure: true});
     return res.send(JSON.stringify(token));
@@ -91,10 +116,29 @@ const authorDetails = async (req, res) => {
   }
 }
 
+const checkAdminStatus = async (req, res) => {
+  try{
+    const token = req.headers["authorization"]
+    const auth = authenticateTokenExt(token);
+    if ( auth === true) {
+      const authorId = parseInt(req.params.authorId);
+      const adminStatus = await checkAdmin(authorId);
+      return res.send(JSON.stringify(adminStatus));
+    }else{
+      return res.send(JSON.stringify("LOGIN"))
+    }
+  }catch(err){
+    console.error(err);
+    return res.status(500).send(err);
+  }
+}
+
 module.exports = {
   signUp,
   login,
   logout,
   details,
-  authorDetails
+  authorDetails,
+  checkAdminStatus,
+  loginAdmin
 };

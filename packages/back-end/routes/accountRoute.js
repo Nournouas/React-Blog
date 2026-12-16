@@ -2,7 +2,9 @@ require("dotenv").config();
 const express = require("express");
 const accountRouter = express.Router();
 //const authenticateToken = require("../utilities/authenticateJWT");
-const { logout,
+const { loginAdmin,
+        checkAdminStatus,
+        logout,
         home,
         signUp,
         login,
@@ -13,8 +15,10 @@ const { validateSignup, validateLogin} = require("../middlewares/validate")
 
 accountRouter.post("/signup", validateSignup, signUp);
 accountRouter.post("/login", validateLogin, login);
+accountRouter.post("/admin/login", validateLogin, loginAdmin);
 accountRouter.get("/details", details);
 accountRouter.get("/details/:authorId", authorDetails);
+accountRouter.get("/details/:authorId/admin", checkAdminStatus);
 //accountRouter.use(authenticateToken);
 accountRouter.post("/logout", logout);
 

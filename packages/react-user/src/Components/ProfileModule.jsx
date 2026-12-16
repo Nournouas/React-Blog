@@ -3,7 +3,7 @@ import { cardLinks } from "../Utility/cardLinks"
 export default function ProfileModule({name, postCount, tarot=0, profilePic=true, postTitle="", date=""}) {
   return (
     <div className='bg-secondary text-primary p-6 my-4 flex flex-row gap-4 max-h-100 items-center'>
-      {profilePic && <img src={cardLinks[tarot]} alt="" className='max-h-40'/>}
+      {<img src={cardLinks[tarot]} alt="" className='max-h-40'/>}
       { profilePic 
       ? <h1 className='min-h-1 mt-5 mb-5 h-fit' >{name}, {postCount} posts</h1>
       : <div className='w-full'> 

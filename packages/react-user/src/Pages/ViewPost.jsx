@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
-import { getSinglePost, getUserDetails } from '../Utility/API';
+import { getSinglePost, getUserDetails, getAuthorDetails } from '../Utility/API';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Navbar } from '../Components/Navbar';
 import ProfileModule from '../Components/ProfileModule';
 import DOMPurify from 'dompurify';
 import Comments from '../Components/Comments';
+import { getFormattedDate } from '../Utility/FormatDate';
 
 export default function ViewPost() {
   const [post, setPost] = useState(undefined);
   const [currentAuthor, setCurrentAuthor] = useState(undefined);
+  const [postAuthor, setPostAuthor] = useState(undefined);
   const [pub, setPub] = useState(0);
   const params = useParams();
   const navigate = useNavigate();
@@ -20,11 +22,13 @@ export default function ViewPost() {
       try{
         const fetchedPost = await getSinglePost(params.postId);
         const details = await getUserDetails()
+        const postAuthorDetails = await getAuthorDetails(fetchedPost.authorId);
         if (fetchedPost === "LOGIN"){
           navigate("/login")
         }else{
           setPost(fetchedPost);
           setCurrentAuthor(details);
+          setPostAuthor(postAuthorDetails)
         }
       }catch (e){
         setError(e);
@@ -37,12 +41,12 @@ export default function ViewPost() {
 
 if (loading != true && error === undefined){
   const rawDate = new Date(post.pubTime);
-  const date = `${rawDate.getFullYear()}/${rawDate.getMonth()}/${rawDate.getDay()}  ${rawDate.getHours()}:${rawDate.getMinutes()}`;
+  const date = getFormattedDate(rawDate);
   return (
     <div className="flex h-full flex-col items-center ">
       <Navbar/>
       <div className='flex flex-col w-full h-full max-w-75 md:max-w-125 lg:max-w-175 '>
-        <ProfileModule date={date} postTitle={post.title} profilePic={false} name={currentAuthor.name} tarot={currentAuthor.tarot}/>
+        <ProfileModule date={date} postTitle={post.title} profilePic={false} name={post.authorName} tarot={postAuthor.tarot}/>
         <div className="flex-1 flex flex-col gap-6 bg-secondary p-6 w-full text-black ">
         {
         <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.body, {

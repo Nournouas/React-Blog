@@ -43,6 +43,6 @@ model Comment {
   author      User        @relation(fields: [authorId], references: [id], onDelete: Cascade)
   authorId    Int
   authorName  String
-  post        Post        @relation(fields: [postId], references: [id])
+  post        Post        @relation(fields: [postId], references: [id], onDelete: Cascade)
   postId      Int
 }

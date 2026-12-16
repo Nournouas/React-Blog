@@ -4,6 +4,7 @@ import { deleteOwnPost, getUserDetails } from '../Utility/API';
 import { CTA_DELETE } from '../assets/styles';
 import DOMPurify from 'dompurify';
 import { cardLinks } from '../Utility/cardLinks';
+import { getFormattedDate } from '../Utility/FormatDate';
 
 
 export default function Posts({ posts, setPub, pub}) {
@@ -42,7 +43,7 @@ export default function Posts({ posts, setPub, pub}) {
 
   let listPosts = posts.map((post) => {
   const pubDate = new Date(post.pubTime);
-  const date = `${pubDate.getFullYear()}/${pubDate.getMonth()}/${pubDate.getDay()}  ${pubDate.getHours()}:${pubDate.getMinutes()}`;
+  const date = getFormattedDate(pubDate);
   
   return (
     <div key={post.id} className="relative flex flex-col p-4 max-h-100  rounded-sm before:absolute before:inset-0 before:bg-cover before:bg-[url(/paper-bg.jpg)] before:opacity-30 before:content-[''] before:pointer-events-none" >

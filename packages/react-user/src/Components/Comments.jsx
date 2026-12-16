@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CTA,  CTA_DELETE } from '../assets/styles';
 import { postNewComment, deleteOwnComment } from '../Utility/API'
+import { getFormattedDate } from "../Utility/FormatDate";
 
 export default function Comments({ postId, comments=[], author, pub, setPub }) {
   const [commentErrors, setCommentErrors] = useState([]);
@@ -29,7 +30,7 @@ export default function Comments({ postId, comments=[], author, pub, setPub }) {
 
   const commentList = comments.map((comment) => {
     const rawDate = new Date(comment.pubTime);
-    const date = `${rawDate.getFullYear()}/${rawDate.getMonth()}/${rawDate.getDay()}  ${rawDate.getHours()}:${rawDate.getMinutes()}`;
+    const date = getFormattedDate(rawDate);
     return  <div key={comment.id} className="flex flex-col p-2 border border-background mb-3">
                 <h3 className="text-primary">{comment.authorName} says:</h3>
                 <p>{comment.body}</p>

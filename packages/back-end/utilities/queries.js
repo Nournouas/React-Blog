@@ -46,6 +46,16 @@ async function findAuthorById (id) {
   return user;
 }
 
+async function checkAdmin (id) {
+    const user = prisma.user.findFirst({
+    where: {id},
+    select: {
+      admin: true,
+    },
+  })
+  return user;
+}
+
 
 async function findAllPosts () {
   return await prisma.post.findMany({
@@ -198,5 +208,6 @@ module.exports = {
   findSinglePostUnpublished,
   findAllPostsUnpublished,
   findAuthorPosts,
-  findAuthorById
+  findAuthorById,
+  checkAdmin
 }
