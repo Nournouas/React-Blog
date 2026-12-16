@@ -19,7 +19,7 @@ const signUp = async ( req, res ) => {
     const hashedPassword = await bcrypt.hash(password, salt);
     const tarot =  Math.floor(Math.random() * (12 - 1 + 1)) + 1;
     const newUser = await createUser(email, hashedPassword, name, tarot);
-    return res.send(newUser);
+    return res.send({status: "Signup Successful"});
   }catch(err) {
     console.error(err);
     return res.status(500).send(err);
