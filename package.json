@@ -20,7 +20,6 @@
   "homepage": "https://github.com/Nournouas/React-Blog#readme",
   "workspaces": [
     "packages/back-end",
-    "packages/react-admin",
     "packages/react-user"
   ]
 }
