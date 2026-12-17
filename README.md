@@ -2,7 +2,7 @@
  
 A full-stack blogging platform where people sign up, write rich-text posts, and comment on each other's writing. Every writer gets a tarot card as their avatar.
  
-**Live demo:** [Medieval Blog Frontend](medieval-blog.netlify.app)
+**Live demo:** [Medieval Blog Frontend](https://medieval-blog.netlify.app)
 **API:** [Medieval Blog Backend](https://react-blog-yzqd.onrender.com)
  
 > **Just looking?** Click **Continue as guest** on the landing page to explore without signing up.
