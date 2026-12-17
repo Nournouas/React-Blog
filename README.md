@@ -7,7 +7,8 @@ A full-stack blogging platform where people sign up, write rich-text posts, and 
  
 > **Just looking?** Click **Continue as guest** on the landing page to explore without signing up.
  
-![Home feed](docs/screenshot-home.png)
+![Home feed](packages/react-user/public/app-screenshots/react-blog-1.png)
+![Home feed](packages/react-user/public/app-screenshots/react-blog-3.png)
  
 ## Features
  
