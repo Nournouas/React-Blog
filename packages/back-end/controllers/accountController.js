@@ -26,6 +26,23 @@ const signUp = async ( req, res ) => {
   };
 };
 
+const loginGuest = async (req, res) => {
+  res.cookie('jwt', '', {maxAge: 1});
+  try{
+    const existingUser = await findUserByEmail("guestlogin3218fb@gmail.com");
+    if (!existingUser){
+      return res.status(400).json({ errors: [{msg: "User Not Found"}] })
+    }
+    let token = jwt.sign({id: existingUser.id, email: existingUser.email, name: existingUser.name, tarot: existingUser.tarot}, process.env.JWT_ACCESS_TOKEN, {expiresIn: "3h"});
+    res.cookie('jwt', token, {httpOnly : true, secure: true});
+    return res.send(JSON.stringify(token));
+  
+  }catch(err) {
+    console.error(err);
+    return res.status(500).send(err);
+  };
+}
+
 const login = async ( req, res ) => {
   res.cookie('jwt', '', {maxAge: 1});
   const { email, password } = req.body;
@@ -38,7 +55,7 @@ const login = async ( req, res ) => {
     if (!isPasswordValid) {
       return res.status(400).json({ errors: [{msg: "Invalid email or password"}] })
     }
-    token = jwt.sign({id: existingUser.id, email: existingUser.email, name: existingUser.name, tarot: existingUser.tarot}, process.env.JWT_ACCESS_TOKEN, {expiresIn: "3h"});
+    let token = jwt.sign({id: existingUser.id, email: existingUser.email, name: existingUser.name, tarot: existingUser.tarot}, process.env.JWT_ACCESS_TOKEN, {expiresIn: "3h"});
     res.cookie('jwt', token, {httpOnly : true, secure: true});
     return res.send(JSON.stringify(token));
   
@@ -141,5 +158,6 @@ module.exports = {
   details,
   authorDetails,
   checkAdminStatus,
-  loginAdmin
+  loginAdmin,
+  loginGuest
 };

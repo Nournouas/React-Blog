@@ -46,7 +46,7 @@ if (loading != true && error === undefined){
   return (
     <div className="flex h-full flex-col items-center ">
       <Navbar/>
-      <div className='flex flex-col w-full h-full max-w-75 md:max-w-125 lg:max-w-175 '>
+      <div className='flex flex-col w-full h-full sm:max-w-75 md:max-w-125 lg:max-w-175 '>
         <ProfileModule date={date} postTitle={post.title} profilePic={false} name={post.authorName} tarot={postAuthor.tarot}/>
         <div className="flex-1 flex flex-col gap-6 bg-secondary p-6 w-full text-black ">
         {

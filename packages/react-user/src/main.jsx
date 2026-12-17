@@ -13,6 +13,7 @@ import Profile from "./Pages/Profile";
 import OtherProfile from "./Pages/OtherProfile";
 import NewPost from "./Pages/NewPost";
 import ViewPost from "./Pages/ViewPost";
+import LoginGuest from "./Pages/LoginGuest";
 
 
 const root = document.getElementById("root");
@@ -22,6 +23,7 @@ ReactDOM.createRoot(root).render(
       <Route index element={< Landing />} />
       <Route path="signup" element={< Signup />} />
       <Route path="login" element={< Login />} />
+      <Route path="login-guest" element={< LoginGuest />} />
       <Route path="logout" element={< Logout />} />
       <Route path="home" element={< Home />} />
       <Route path="profile" element={< Profile />} />

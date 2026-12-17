@@ -31,7 +31,8 @@ if (loading != true && error === undefined){
     <div className='flex p-5 flex-col gap-6 items-center justify-center bg-secondary border rounded-md'>
       <h1>Logged Out</h1>
       <Link className={CTA} to="/Login">Log back in</Link>
-      <Link className={CTA_Secondary} to="/signup">Sign up to a different account</Link>
+      <Link className={CTA} to="/signup">Sign up to a different account</Link>
+      <Link className={CTA_Secondary} to="/login-guest">Continue as a guest</Link>
     </div>
     :
     <div>

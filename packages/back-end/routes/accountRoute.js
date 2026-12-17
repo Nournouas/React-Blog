@@ -8,6 +8,7 @@ const { loginAdmin,
         home,
         signUp,
         login,
+        loginGuest,
         details,
         authorDetails } = require("../controllers/accountController");
 
@@ -15,6 +16,7 @@ const { validateSignup, validateLogin} = require("../middlewares/validate")
 
 accountRouter.post("/signup", validateSignup, signUp);
 accountRouter.post("/login", validateLogin, login);
+accountRouter.get("/login-guest", loginGuest);
 accountRouter.post("/admin/login", validateLogin, loginAdmin);
 accountRouter.get("/details", details);
 accountRouter.get("/details/:authorId", authorDetails);

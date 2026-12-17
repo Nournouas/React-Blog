@@ -8,7 +8,8 @@ export default function Landing() {
       <Header title="Weclome to the" highlight="Blog" />
       <div className="flex flex-col gap-3">
         <Link className={CTA} to="/signup">Signup</Link>
-        <Link className={CTA_Secondary} to="/login">Login</Link>
+        <Link className={CTA} to="/login">Login</Link>
+        <Link className={CTA_Secondary} to="/login-guest">Continue as guest</Link>
       </div>
     </div>
   )

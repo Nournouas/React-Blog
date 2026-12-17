@@ -18,14 +18,10 @@ const sanitizeOptions = {
 
 const getAllPosts = async (req, res) => {
   try{
-    const token = req.headers["authorization"]
-    const auth = authenticateTokenExt(token);
-    if ( auth === true) {
-      const allPosts = await findAllPosts();
-      return res.send(JSON.stringify(allPosts));
-    }else{
-      return res.send(JSON.stringify("LOGIN"))
-    }
+    //const token = req.headers["authorization"]
+    //const auth = authenticateTokenExt(token);
+    const allPosts = await findAllPosts();
+    return res.send(JSON.stringify(allPosts));
   }catch(err){
     console.error(err);
     return res.status(500).send(err);

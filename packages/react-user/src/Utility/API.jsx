@@ -291,3 +291,21 @@ export const logInPost = async (data) => {
   }
 }
 
+export const logInGuestPost = async () => {
+  try{
+    const response = await fetch("http://localhost:3001/login-guest", {
+      method: "GET",
+      headers: {
+        Accept: 'application/json',
+      },
+    })
+    const result = await response.json();
+    if (!response.ok){
+      throw result.errors;
+    }
+    return result;
+  }catch(err){;
+    throw err;
+  }
+}
+
