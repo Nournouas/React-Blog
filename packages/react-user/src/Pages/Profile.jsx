@@ -57,7 +57,7 @@ if (loading != true && error === undefined){
       <Navbar/>
       <br />
       <br />
-      <h1>{error === undefined ? "Loading..." : "failed to load"}</h1>
+      <h1 className='text-white'>{error === undefined ? "Loading..." : "failed to load"}</h1>
     </div>
   )
 }

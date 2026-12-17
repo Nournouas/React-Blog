@@ -50,7 +50,7 @@ if (loading != true && error === undefined){
       <Navbar/>
       <br />
       <br />
-      <h1>{error === undefined ? "Loading..." : "failed to fetch posts, Please try again"}</h1>
+      <h1 className='text-white'>{error === undefined ? "Loading..." : "failed to fetch posts, Please try again"}</h1>
     </div>
   )
 }

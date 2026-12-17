@@ -1,6 +1,11 @@
+import Env from './Env';
+
+
+let API_URL = Env()
+console.log(API_URL)
 export const getAllPosts = async () => {
   try{
-    const response = await fetch("http://localhost:3001/API/posts", {
+    const response = await fetch(`${API_URL}/API/posts`, {
       method: "GET",
       headers: {
         Accept: 'application/json',
@@ -22,7 +27,7 @@ export const getAllPosts = async () => {
 
 export const getOwnPosts = async () => {
   try{
-    const response = await fetch("http://localhost:3001/API/posts/profile", {
+    const response = await fetch(`${API_URL}/API/posts/profile`, {
       method: "GET",
       headers: {
         Accept: 'application/json',
@@ -42,7 +47,7 @@ export const getOwnPosts = async () => {
 
 export const getOtherPosts = async (id) => {
   try{
-    const response = await fetch(`http://localhost:3001/API/posts/profile/${id}`, {
+    const response = await fetch(`${API_URL}/API/posts/profile/${id}`, {
       method: "GET",
       headers: {
         Accept: 'application/json',
@@ -62,7 +67,7 @@ export const getOtherPosts = async (id) => {
 
 export const postNewPost = async (data) => {
   try{
-    const response =  await fetch("http://localhost:3001/API/posts/create", {
+    const response =  await fetch(`${API_URL}/API/posts/create`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -83,7 +88,7 @@ export const postNewPost = async (data) => {
 
 export const postNewComment = async (data, postId) => {
   try{
-    const response =  await fetch(`http://localhost:3001/API/posts/${postId}/add_comment`, {
+    const response =  await fetch(`${API_URL}/API/posts/${postId}/add_comment`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -104,7 +109,7 @@ export const postNewComment = async (data, postId) => {
 
 export const getUserDetails = async () => {
   try{
-    const response = await fetch("http://localhost:3001/details", {
+    const response = await fetch(`${API_URL}/details`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -125,7 +130,7 @@ export const getUserDetails = async () => {
 
 export const getAuthorDetails = async (id) => {
   try{
-    const response = await fetch(`http://localhost:3001/details/${id}`, {
+    const response = await fetch(`${API_URL}/details/${id}`, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -146,7 +151,7 @@ export const getAuthorDetails = async (id) => {
 
 export const getAdminStatus = async (authorId) => {
   try{
-    const response = await fetch(`http://localhost:3001/details/${authorId}/admin`, {
+    const response = await fetch(`${API_URL}/details/${authorId}/admin`, {
       method: "GET",
       headers: {
         Accept: 'application/json',
@@ -168,7 +173,7 @@ export const getAdminStatus = async (authorId) => {
 
 export const logUserOut = async () => {
   try{
-    const response = await fetch("http://localhost:3001/logout", {
+    const response = await fetch(`${API_URL}/logout`, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -192,7 +197,7 @@ export const logUserOut = async () => {
 
 export const deleteOwnPost = async (postId) => {
   try{
-    const response = await fetch(`http://localhost:3001/API/posts/${postId}`, {
+    const response = await fetch(`${API_URL}/API/posts/${postId}`, {
       method: "DELETE",
       headers: {
         Accept: "application/json",
@@ -212,7 +217,7 @@ export const deleteOwnPost = async (postId) => {
 
 export const deleteOwnComment = async (commentId, postId) => {
   try{
-    const response = await fetch(`http://localhost:3001/API/posts/${postId}/${commentId}` ,{
+    const response = await fetch(`${API_URL}/API/posts/${postId}/${commentId}` ,{
       method: "DELETE",
       headers: {
         Accept: "application/json",
@@ -232,7 +237,7 @@ export const deleteOwnComment = async (commentId, postId) => {
 
 export const getSinglePost = async (postId) => {
   try{
-    const response = await fetch(`http://localhost:3001/API/posts/${postId}`, {
+    const response = await fetch(`${API_URL}/API/posts/${postId}`, {
       method: "GET",
       headers: {
         Accept: 'application/json',
@@ -252,7 +257,7 @@ export const getSinglePost = async (postId) => {
 
 export const signUpPost = async (data) => {
   try{
-    const response = await fetch("http://localhost:3001/signup", {
+    const response = await fetch(`${API_URL}/signup`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -272,7 +277,7 @@ export const signUpPost = async (data) => {
 
 export const logInPost = async (data) => {
   try{
-    const response = await fetch("http://localhost:3001/login", {
+    const response = await fetch(`${API_URL}/login`, {
       method: "POST",
       headers: {
           Accept: 'application/json',
@@ -293,7 +298,7 @@ export const logInPost = async (data) => {
 
 export const logInGuestPost = async () => {
   try{
-    const response = await fetch("http://localhost:3001/login-guest", {
+    const response = await fetch(`${API_URL}/login-guest`, {
       method: "GET",
       headers: {
         Accept: 'application/json',

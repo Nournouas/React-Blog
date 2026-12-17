@@ -42,7 +42,7 @@ export default function Comments({ postId, comments=[], author, pub, setPub }) {
 
   return (
     <div>
-      <form onSubmit={handleNewComment} action="http://localhost:3001/API/posts/create" method="POST" className='flex w-full bg-secondary flex-col gap-6 mb-6'>
+      <form onSubmit={handleNewComment} method="POST" className='flex w-full bg-secondary flex-col gap-6 mb-6'>
         <div className='flex flex-col justify-items-center items-start gap-3 w-full'>
           <label htmlFor="comment">Add a Comment:</label>
           <textarea maxLength={200} required type="text" id='comment' name='comment' className='border border-black-200 px-2 py-3 w-full' />
